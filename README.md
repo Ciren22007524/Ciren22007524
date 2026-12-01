@@ -21,7 +21,7 @@
 | 專案 | 在做什麼 | 技術重點 |
 | --- | --- | --- |
 | [**array-line-demo**](https://github.com/Ciren22007524/array-line-demo) | 模擬 TFT Array 產線的異常處理閉環：機台 sensor 事件 → FDC 判異常 → MES 自動 hold → 人工複判 release | Python（FDC／Flask）、Java（MES）、C#／.NET（EAP：HSMS／SECS-GEM、RMS 配方檢查）、MQTT；hold 意圖先持久化、冪等同步、心跳逾時 |
-| [**auth-service**](https://github.com/Ciren22007524/auth-service) | 自建的集中式登入服務（OpenID Provider），讓多個子系統共用 Google 登入 | 標準 OIDC／OAuth 2.0、強制 PKCE、RS256、refresh token 輪替、fail closed、Cloudflare D1 與 PostgreSQL／Redis 雙執行環境、240+ 個測試 |
+| **auth-service**（私人 repo，面試時可展示） | 自建的集中式登入服務（OpenID Provider），上面其他作品都用它登入 | 標準 OIDC／OAuth 2.0、強制 PKCE、RS256、refresh token 輪替、fail closed、Cloudflare D1 與 PostgreSQL／Redis 雙執行環境、240+ 個測試 |
 | [**PaymentKit**](https://github.com/Ciren22007524/PaymentKit) | 台灣小店收款工具包：門市 LINE Pay 掃碼、網路綠界結帳 | Java 17 library＋Spring Boot；同一筆交易最多送出一次、結果不明只查不重送、金額驗證、條件更新的交易狀態機 |
 | [**Debezium-Demo**](https://github.com/Ciren22007524/debezium-demo) | 訂單、商品、點數三個微服務，下單後用事件非同步扣庫存、發點數 | Transactional Outbox + Debezium CDC、冪等消費者、Testcontainers 端到端測試（MySQL＋Kafka＋Debezium）、Spring Cloud Gateway |
 | [**Logistics-Service**](https://github.com/Ciren22007524/Logistics-Service) | 物流管理平台：對內統一 API，對外串接多家物流商 | Node.js／TypeScript／Fastify、PostgreSQL、Redis（BullMQ）、outbox、綠界超商物流、OIDC 登入 |
