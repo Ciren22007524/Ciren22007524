@@ -12,7 +12,7 @@
 
 - 主力是 **Java 後端**：Spring Boot 微服務、Kafka、CDC（Debezium）、MySQL
 - 也會把產品做完整：Vue 3 / Quasar 前端、Cloudflare Workers、PWA 離線優先
-- 做過的領域題目：製造業產線（MES／FDC／EAP）、金流（LINE Pay、綠界）、身分驗證（OIDC）、物流串接
+- 做過的領域題目：半導體晶圓廠（EAP／SECS-GEM、FDC、R2R、派工、良率分析）、面板產線（MES／FDC／EAP）、金流（LINE Pay、綠界）、身分驗證（OIDC）、物流串接
 - 重視工程習慣：型別檢查、自動化測試、CI、把設計決策寫成文件（ADR）
 - 用 AI agent（Claude Code、Codex）協作開發，並用 `AGENTS.md` 統一規範，讓產出一致、可 review
 
@@ -20,12 +20,14 @@
 
 | 專案 | 在做什麼 | 技術重點 |
 | --- | --- | --- |
+| [**wafer-fab-demo**](https://github.com/Ciren22007524/wafer-fab-demo) | 模擬晶圓廠：機台 ⇄ SECS/GEM ⇄ EAP → FDC／晶圓圖缺陷分類 → 良率分析 → MES hold，一鍵啟動 9 個服務的模擬廠與儀表板 | C#／.NET（EAP：HSMS、SEMI E87／E90／E40／E94、S12 晶圓圖）、Python（SPC、多變量 FDC、WM-811K CNN、EWMA R2R、CR 派工）、MQTT、200+ 個測試與 CI |
 | [**array-line-demo**](https://github.com/Ciren22007524/array-line-demo) | 模擬 TFT Array 產線的異常處理閉環：機台 sensor 事件 → FDC 判異常 → MES 自動 hold → 人工複判 release | Python（FDC／Flask）、Java（MES）、C#／.NET（EAP：HSMS／SECS-GEM、RMS 配方檢查）、MQTT；hold 意圖先持久化、冪等同步、心跳逾時 |
 | **auth-service**（私人 repo，面試時可展示） | 自建的集中式登入服務（OpenID Provider），array-line-demo、Logistics-Service 都用它登入 | 標準 OIDC／OAuth 2.0、強制 PKCE、RS256、refresh token 輪替、fail closed、Cloudflare D1 與 PostgreSQL／Redis 雙執行環境、240+ 個測試 |
 | [**PaymentKit**](https://github.com/Ciren22007524/PaymentKit) | 台灣小店收款工具包：門市 LINE Pay 掃碼、網路綠界結帳 | Java 17 library＋Spring Boot；同一筆交易最多送出一次、結果不明只查不重送、金額驗證、條件更新的交易狀態機 |
 | [**Debezium-Demo**](https://github.com/Ciren22007524/debezium-demo) | 訂單、商品、點數三個微服務，下單後用事件非同步扣庫存、發點數 | Transactional Outbox + Debezium CDC、冪等消費者、Testcontainers 端到端測試（MySQL＋Kafka＋Debezium）、Spring Cloud Gateway |
 | [**Logistics-Service**](https://github.com/Ciren22007524/Logistics-Service) | 物流管理平台：對內統一 API，對外串接多家物流商 | Node.js／TypeScript／Fastify、PostgreSQL、Redis（BullMQ）、outbox、綠界超商物流、OIDC 登入 |
 | [**RepRoute**](https://github.com/Ciren22007524/reproute) | 健身課表 PWA：依健身房現有器材排課，推薦替代動作 | local-first（IndexedDB 為主、D1 備份）、Hono on Cloudflare Workers、JWT 驗證 fail closed、Vitest、GitHub Actions CI |
+| [**jobdeck-tw**](https://github.com/Ciren22007524/jobdeck-tw) | 本機 MCP server，讓 Claude 用同一組工具操作台灣求職平台（104 可用、Cake 部分可用）；最後送出一律由本人按 | TypeScript、MCP、瀏覽器自動化、多平台介面（未實作的平台明確回報而不假裝可用） |
 
 ### 🧰 技術棧
 
